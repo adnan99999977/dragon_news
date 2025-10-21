@@ -7,6 +7,8 @@ import Register from "../pages/Register";
 import CategoryNews from "../components/CategoryNews";
 import NewsDetails from "../pages/NewsDetails";
 import Home from "../pages/Home";
+import PrivetRoute from "../context/PrivetRoute";
+import Loading from "daisyui/components/loading";
 
 const categoriesData = async () => {
   const res = await fetch("/categories.json");
@@ -24,11 +26,13 @@ const router = createBrowserRouter([
         path: "categoryNews/:id",
         element: <CategoryNews />,
         loader: () => fetch("/news.json"),
+        hydrateFallbackElement:<Loading/>
       },
       {
         path:'/',
         element:<Home/>,
         loader: () => fetch("/news.json"),
+        
       }
     ],
   },
@@ -52,7 +56,9 @@ const router = createBrowserRouter([
   },
   {
     path: "newsDetails/:id",
-    element: <NewsDetails />,
+    element: <PrivetRoute>
+      <NewsDetails />
+    </PrivetRoute>,
     loader: () => fetch("/news.json"),
   },
 ]);

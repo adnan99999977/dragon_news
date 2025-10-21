@@ -1,10 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { useLoaderData, Link } from "react-router";
 import { TbJewishStar } from "react-icons/tb";
 import { IoShareSocialOutline } from "react-icons/io5";
-import { HiEye } from "react-icons/hi";
+
+
 
 const Home = () => {
+ 
+  
   const data = useLoaderData();
   const [news, setNews] = useState([]);
 
@@ -15,6 +18,7 @@ const Home = () => {
   }, [data]);
 
   return (
+
     <div className="grid grid-cols-1 gap-5">
       {news.map((item) => {
         const date = new Date(item.author.published_date);
